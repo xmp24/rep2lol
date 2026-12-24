@@ -1,0 +1,14 @@
+name: mux
+on:
+  push:
+    branches: [hd4kmux]
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash mux.sh
+        env: {T: "${{ github.token }}", R: "${{ github.repository }}"}
