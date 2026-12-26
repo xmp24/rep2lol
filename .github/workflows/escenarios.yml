@@ -1,0 +1,53 @@
+name: escenarios3d
+run-name: escenarios3d ${{ github.ref_name }}
+# Hornea UN decorado (bpy/Cycles CPU) repartiendo sus grupos entre varios jobs. Se lanza solo al subir una rama esc3d-in-*.
+on:
+  push:
+    branches: ['esc3d-in-*']
+permissions:
+  contents: write
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.m.outputs.idx }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "idx=$(jq -c '[range(.n)]' trabajo.json)" >> "$GITHUB_OUTPUT"
+  hornear:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(needs.prep.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/pip, key: pip-bpy-5.3.1-py313}
+      - name: bpy
+        run: |
+          python -m pip install -q bpy==5.3.1 numpy
+          python -c "import bpy" 2>/dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y --no-install-recommends libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null; }
+      - name: Hornear
+        env: {I: '${{ matrix.i }}'}
+        run: |
+          set -o pipefail
+          N=$(jq -r .n trabajo.json); S=$(jq -r .script trabajo.json); mapfile -t AR < <(jq -r '.args[]' trabajo.json)
+          while IFS= read -r l; do export "$l"; done < <(jq -r '.env|to_entries[]|select(.key|startswith("ESC_"))|"\(.key)=\(.value)"' trabajo.json)
+          mkdir -p sal; echo "nproc=$(nproc) $(grep -m1 'model name' /proc/cpuinfo)" > sal/log.txt
+          ESC_RAPIDO=1 ESC_VISTAS=1 ESC_TROZO=$I/$N python "esc/$S" -- "$PWD/o" "${AR[@]}" 2>&1 | grep --line-buffered -v "Baking\|Path Trac\|Synchroniz\|Updating\|INFO: \|EGL" | tee -a sal/log.txt
+          D=$(ls -d public/barrio/cap/*/); cp -r "$D" sal/set; cp o/trozo.json sal/; cp o/vista_*.jpg sal/ 2>/dev/null || true
+      - name: Subir
+        if: always()
+        env: {I: '${{ matrix.i }}'}
+        run: |
+          set -e
+          T="${GITHUB_REF_NAME#esc3d-in-}"; mkdir -p sal r; tar -cf s.tar sal; openssl rand -hex 32 > k.txt
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -in k.txt -out r/k.enc; openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -in s.tar -out r/s.bin
+          cd r && git init -q -b out && git add -A && git -c user.name=atlas -c user.email=atlas@users.noreply.github.com commit -qm "$T $I"
+          for t in 1 2 3 4 5 6 7 8; do git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "out:refs/heads/esc3d-out-$T-$I" && exit 0; sleep $((5+RANDOM%15+t*4)); done; exit 1
