@@ -1,0 +1,9 @@
+sin giraffe-head
+sin couch
+sin banknote
+sin sombrero
+34800
+35400
+36000
+hecho 34665 36489
+-rw-r--r-- 1 runner runner 18746289 Jan  1 21:20 s.mp4
