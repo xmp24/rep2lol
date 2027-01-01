@@ -1,0 +1,9 @@
+sin giraffe-head
+sin couch
+sin banknote
+sin sombrero
+7800
+8400
+9000
+hecho 7298 9122
+-rw-r--r-- 1 runner runner 21354849 Jan  1 20:59 s.mp4
