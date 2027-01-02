@@ -1,0 +1,278 @@
+0|relaxed, just waking up, amused|गुड मॉर्निंग, बांग्लादेश!
+1|muffled, strained|मैं बांग्लादेश नहीं हूँ।
+2|clear, playful|भारत अभी-अभी यूरोप शिफ्ट हो गया। असली साइज़ में।
+3|calm, matter-of-fact|उसकी सीट है ये।
+4|clear, storytelling|भारत में बांग्लादेश की जगह एक खाली गड्ढा है। और पुर्तगाल उसमें आता है। एकदम फ़िट।
+5|panicking|मैं हिल नहीं पा रहा!
+6|warm, amused|हिलने को बोला किसने? लंच करके जाना।
+7|muffled, annoyed|मेरे ऊपर कौन है?
+8|calm, friendly|भारत।
+9|slowly, stunned|भारत?
+10|shouting with joy|मिल गया! भारत मिल गया!
+11|dry, amused|मिला तो मैं हूँ।
+12|sobbing with joy|पाँच सौ पैंतीस साल! कोलंबस ने बोला था, इसी तरफ़ है!
+13|curious, quick|रुको। भारत यहाँ पहुँचा कैसे?
+14|storytelling|पाँच करोड़ साल पहले, भारत बोर हुआ, और निकल पड़ा।
+15|storytelling, amused|एशिया को ऐसी टक्कर मारी, कि हिमालय बन गया।
+16|calm, flat|आउच।
+17|storytelling, sly|कल रात... वो फिर बोर हो गया।
+18|amused|लंबा वाला रास्ता लिया।
+19|confused, stunned|वो... भारत था?
+20|dry, storytelling|पुर्तगाल को भारत ढूँढने में दस महीने लगे थे।
+21|deadpan|भारत ने पुर्तगाल एक रात में ढूँढ लिया।
+22|storytelling|उधर असम, जहाँ चाय उगती है, सीधा बोर्दो पर उतरा, जहाँ वाइन बनती है।
+23|dangerously quiet|मेरी वाइन पर... चाय?
+24|deadpan|दोनों पत्तों का पानी है।
+25|sniffing, half asleep|ये तो...
+26|trembling, whispering|चाय। पैदल की दूरी पर।
+27|shouting with joy|चाआआय!
+28|out of breath, too friendly|पुराने दोस्त!
+29|calm, announcing|सब लोग, अपने चम्मच गिन लो।
+30|wounded|एक ही बार हुआ था!
+31|deadpan|दो सौ साल चला था।
+32|storytelling|यूरोप की आबादी अभी तीन गुना हो गई।
+33|panicking|और कुर्सियाँ चाहिए।
+34|thrilled|और पास्ता चाहिए!
+35|storytelling|बस एक छोटी सी दिक्कत है। भारत जिससे टकराता है... वो ऊँचा हो जाता है।
+36|nervous|मैं ऊपर क्यों जा रहा हूँ?
+37|storytelling|अंडोरा अब आल्प्स से भी ऊँचा है।
+38|jealous, offended|नहीं। नहीं, नहीं। ऊँचा होना मेरा काम है।
+39|shouting from far away|मेरा घर दिख रहा है! मेरे नीचे!
+40|uneasy|भाई लोग? मुझे पकड़ा किसने था?
+41|yawning|हम्म। ये लहरों की आवाज़?
+42|slowly, amazed|मेरे पास दुनिया का सबसे ऊँचा पहाड़ है...
+43|shouting with joy|और एक बीच भी!
+44|worried|पाकिस्तान? वो मेरे बाएँ था। दाएँ भी। और ऊपर भी।
+45|whispering|वो चला गया?
+46|triumphant|मैं जीत गया!
+47|confused|क्या जीता?
+48|embarrassed|पता नहीं अभी।
+49|official, strict|एक सवाल। रुक रहे हो?
+50|calm, noncommittal hum|हम्म-हम्म।
+51|frozen, confused|ये हाँ था क्या?
+52|calm, noncommittal hum|हम्म-हम्म।
+53|desperate|या ना?
+54|calm, warm|हाँ।
+55|whispering|मुझे दो सौ साल लगे। अब तक नहीं समझा।
+56|feverish|मैं चार्ट बना रहा हूँ।
+57|confident, pleased|बढ़िया। पड़ोसियों, लंच कौन खिला रहा है?
+58|trapped, flat|मैं तो चाहूँ भी तो जा नहीं सकता।
+59|proud|इसके लिए तीन समंदर पार किए। काली मिर्च।
+60|calm, puzzled|बाकी कहाँ है?
+61|hurt|यही है सब। एक जहाज़। दो साल। आधे साथी गए।
+62|dry, apologetic|इतनी तो एक अंडे पर डालता हूँ।
+63|losing his mind|एक अंडे पर?
+64|warning|संभलके। ये सॉस बहुत, बहुत तीखी है।
+65|polite, deadpan|हम्म। बच्चों वाली है?
+66|crushed|फ़ायर ब्रिगेड वाली है।
+67|sleepy, happy|अब सिएस्टा। कुछ नहीं करना। पूरे दो घंटे।
+68|low voice, incredulous|दो घंटे? मेरे कज़न ने दो घंटे में कंपनी खोल ली।
+69|half asleep|शशश।
+70|low voice, deadpan|अब चार ऑफ़िस हैं।
+71|sleepy, curious|नौकरी मिलेगी?
+72|proud|डिनर रात दस बजे! मुझसे लेट दुनिया में कोई नहीं खाता।
+73|casual, amused|मेरे घर में अभी सोच रहे हैं कि बनाएँ क्या।
+74|deeply moved|भाई।
+75|bored|तो। आज शांति है।
+76|bored|बहुत।
+77|hopeful|क्रिकेट?
+78|sad|बॉल कौन लाएगा?
+79|realizing, sad|बॉल तो वो लाता था।
+80|reverent, whispering|और ये है... लाइन।
+81|calm, impressed|वाह। लोगों के बीच इतनी जगह।
+82|confident|इसमें आठ लोग और आ जाएँगे।
+83|having a breakdown|वो आगे वाले को छू रहा है!
+84|smug|लो, चल पड़ी।
+85|grand, proud|मेरे म्यूज़ियम में स्वागत है। सब मेरा है।
+86|pleased, smooth|अरे वाह। ये मेरा है। वो भी मेरा। मेरा। मेरा...
+87|sweating, nervous|हम बस... संभाल रहे हैं।
+88|tired|लाइन लगी है।
+89|calm, curious|तुम्हारा नंबर?
+90|exhausted|दो।
+91|ancient, deep|एक।
+92|proud|चाय। पानी, टी-बैग, ज़रा सा दूध। परफ़ेक्ट।
+93|serious, concerned|बीमार है?
+94|offended|माफ़ कीजिए?
+95|confident, like a chef|हटो। अदरक। इलायची। दूध। और दूध। चीनी। और चीनी। अब इसे उबालेंगे।
+96|horrified|उबाल दिया? दूध के साथ?
+97|calm, sure of himself|पियो।
+99|whispering, crying|तीन सौ साल। मैं तीन सौ साल से गलत चाय बना रहा हूँ।
+100|cheerful, proud|और ये है मेरी नेशनल डिश। चिकन टिक्का मसाला।
+101|slow, deadpan|तुम्हारी नेशनल डिश।
+102|nervous laugh|ग्लासगो में बनी थी!
+103|dry|हाँ। पता चल रहा है।
+104|proud|क्रिकेट। ये खेल मैंने बनाया।
+105|smooth, teasing|और तुम्हें हराने में मज़ा आता है।
+106|bitter|हाँ। सबको आता है।
+107|excited|मैच कितना लंबा है?
+108|calm, relaxed|पाँच दिन।
+109|unsure he heard right|पाँच... मिनट?
+110|exhausted|कौन जीत रहा है?
+111|reverent|टी टाइम है।
+112|broken|रुक गए। चाय के लिए।
+113|tense, passionate|यही तो असली मज़ा है!
+114|hoarse, desperate|वो बस खड़ा है वहाँ!
+115|loud, like a cricket commentator|छक्का! ये लगा छक्का!
+116|satisfied|पाँच दिन। क्या मैच था। ड्रॉ हो गया।
+117|whispering, broken|कोई... नहीं जीता?
+118|proud|ऑटोबान। तीन लेन। एकदम अनुशासन।
+119|calm, curious|ये लाइनें क्यों हैं?
+120|laughing|वो लेन हैं। लेन के अंदर चलते हैं।
+121|polite, amused|अच्छा। हमें लगा सजावट है।
+122|storytelling|दस मिनट बाद।
+123|terrified|यहाँ नौ लेन हैं। मैंने तीन बनाई थीं!
+124|amused, confident|और सब आपस में बात कर रहे हैं।
+125|broken, amazed|ये तो तेज़ है। तेज़ कैसे है?
+126|stern|सिर्फ़ कैश।
+127|calm, surprised|फ़ोन नहीं?
+128|proud|कार्ड नहीं। फ़ोन नहीं। सिक्के।
+129|dry, concerned|मेरा नारियल वाला फ़ोन से लेता है।
+130|serious, deadpan|नारियल वाले की बकरी भी फ़ोन से लेती है।
+131|defeated|हमारे पास फ़ैक्स है।
+132|ashamed|मेरी ट्रेन दो घंटे लेट है।
+133|impressed, sincere|बस दो? क्या रेलवे है।
+134|tearing up|आज तक किसी ने ऐसा नहीं कहा।
+135|calm, curious|इस ट्रेन में कितने आते हैं?
+136|proud|दो सौ अस्सी।
+137|confident, scheming|एक आइडिया है।
+138|tiny voice, amazed|दो हज़ार लोग... और ट्रेन टाइम पर है।
+139|proud|मैं। दो बच्चे। एक फ्रिज। एक साइकिल।
+140|respectful, dry|ठीक है।
+141|proud, calm|मैं। बीवी। तीन बच्चे। दादी। और एक दरवाज़ा।
+142|humbled|गुरुजी, सिखा दो।
+143|calm, pleased|आह। मेरे पहाड़। कितनी शांति।
+144|low voice, amazed|ये जगह तो देखी है।
+145|confused|पहले आए हो?
+146|excited, deep voice|हर फ़िल्म में होती है!
+147|scared|कौन सी फ़िल्म? ये हवा क्यों चल रही है...
+148|calm, announcing|म्यूज़िक, प्लीज़।
+149|shouting over music|ये लोग कौन हैं?
+150|loud over music, confident|बैकअप डांसर!
+151|shouting|कपड़े कब बदले तुमने?
+152|slowly giving in|मैं क्यों... मैं नाच क्यों रहा हूँ?
+153|out of breath, hooked|एक बार और।
+154|too casual|फ़ोन आया?
+155|sad|नहीं।
+156|too quickly|अच्छा है। मुझे क्या।
+157|quietly|फिर से देख।
+158|proud|मेरा पिज़्ज़ा। तीन चीज़ें। परफ़ेक्ट। हाथ मत लगाना।
+159|calm, smug hum|हम्म-हम्म।
+160|gasping|इस पर डाला क्या?
+161|calm, like a chef|पनीर। मिर्च। धनिया। प्यार।
+162|furious, then delighted|मैं कभी नहीं, कभी नहीं, कभी... म्म्म।
+163|whispering|दादी को मत बताना।
+164|loving but stern|बेटा? खाना खाया?
+165|nervous, respectful|हाँ, मम्मी!
+166|stunned|तेरी भी है?
+167|suspicious|ये कौन है? आवाज़ से दुबला लगता है।
+168|crying with joy|कितनी अच्छी हैं!
+169|firm|और घर कब आएगा?
+170|lying, deadpan|मम्मी, नेटवर्क... खर्र... खर्र...
+171|superior|मैंने दुनिया को कला दी। चीज़। फ़िलॉसफ़ी। और तुमने?
+172|modest, deadpan|ज़ीरो।
+173|delighted, laughing|ज़ीरो! हा! कुछ नहीं!
+174|patient, amused|नहीं। ज़ीरो मैंने बनाया।
+175|superior, then worried|बकवास। ज़ीरो किसे चाहिए... रुको।
+176|shouting, panicking|मेरे सारे ज़ीरो कहाँ गए?
+177|innocent, smug|वो मेरे हैं। मैं घूमने आया हूँ, वो भी।
+178|elegant|ये पेंटिंग सौ यूरो की है।
+179|bored, flat|दस।
+180|choking, outraged|दस? इसमें आत्मा है!
+181|casual, flat|ठीक है। चलता हूँ।
+182|panicking|अस्सी! पचास! बीस!
+183|calm, from a distance|दस, और कुर्सी भी दो।
+184|dazed|ये मेरे साथ क्या हुआ?
+185|proud|चाँद। वहाँ जाने में अरबों लगते हैं।
+186|casual|मैं गया था। साढ़े सात करोड़ में।
+187|scoffing|इससे महँगी तो स्पेस वाली फ़िल्म बनती है!
+188|modest, dry|हाँ। पता है। रास्ते में देखी थी।
+189|in awe|इतना सस्ता कैसे?
+190|proud, dry|रॉकेट से मोलभाव किया।
+191|warm, confident, announcing|चलो। अब मेरी बारी। सब शादी में आ रहे हो।
+192|cautious|कितने मेहमान?
+193|relaxed, understated|छोटी सी है। बस घरवाले।
+194|whispering, staring|यहाँ चार हज़ार लोग हैं।
+195|dry, apologetic|हाँ। बाकी आ नहीं पाए।
+196|polite|दूल्हा कौन सा है?
+197|dry|अच्छा सवाल है।
+198|cautious|तीखा है?
+199|honest, calm|नहीं, ज़रा भी नहीं।
+201|shouting|मुझे आवाज़ दिख रही है!
+202|deadpan, puzzled|ये तो दही है।
+203|sobbing|बहुत जल रहा है। और दो।
+204|sweating, very calm|मुझे मेरा जर्मनी महसूस नहीं हो रहा।
+205|defeated|नहीं होगा। मैं इटली हूँ... और मेरा पेट भर गया।
+206|pleased, dry|बढ़िया। ये तो नाश्ता था।
+207|weak, shocked|ये क्या था?
+208|loud over music, confident|आसान है! बल्ब घुमाओ! कुत्ते को सहलाओ!
+209|concentrating very hard|बल्ब। कुत्ता। बल्ब। कुत्ता।
+210|ecstatic|मैं कर रहा हूँ! कुत्ते को सहला रहा हूँ!
+211|hoarse, broken voice|सुबह के चार बजे हैं। अब तो मुझे भी सोना है।
+212|weak|बहुत सुंदर शादी थी।
+213|dry, puzzled|ये तो रिहर्सल है।
+214|from the floor, weak|मम्मा।
+215|proud|मेरा नया सफ़ेद सूट देखो।
+216|slowly backing away, scared|सबने सफ़ेद क्यों पहना है? मुझे पता है। मुझे पता है अब क्या होगा।
+217|calm, mischievous|हैप्पी होली।
+218|amused|हैप्पी होली।
+219|laughing with joy|मैं बैंगनी हूँ! मैं पहले कभी रंगीन नहीं हुआ!
+220|quiet, moved|इतना सुंदर मैं कभी नहीं लगा।
+221|storytelling|और फिर आया जून।
+222|nervous|ये आवाज़ कैसी?
+223|storytelling, dramatic|भारत अकेला नहीं चलता। साथ मानसून लाता है।
+224|smug|बारिश? प्लीज़। बारिश मैंने बनाई है।
+225|calm, counting down|तीन। दो।
+226|gargling|गुड़गुड़।
+227|loud, joyful|बारिश डांस!
+228|heroic|इसके लिए मैंने पूरी ज़िंदगी ट्रेनिंग ली है।
+229|shouting|पानी ऊपर से आ रहा है!
+230|exhausted|रुकेगी कब?
+231|relaxed, from a distance|सितंबर में।
+232|whimpering|मेरा पास्ता सूप बन गया।
+233|fading, crying|मेरी ब्रेड... स्पंज बन गई।
+234|shouting from far above|यहाँ ऊपर बड़ा मज़ा है!
+235|hoarse|बारिश नहीं हुई।
+236|worried|और सैंतालीस मिस्ड कॉल हैं।
+237|hopeful|भारत के?
+238|terrified|उसकी मम्मी के।
+239|dangerously soft|बेटा।
+240|low voice, guilty|मम्मी।
+241|soft, loving|दिवाली आने वाली है। तेरी पसंद का बनाया है। थाली लगा दी है।
+242|softly|ठंडा हो रहा है।
+243|moved, decided|घर आ रहा हूँ।
+244|sobbing|मत जाओ! बहुत दुबले हो!
+245|moved, warm|खाना लेकर जाओ। सब लोग खाना ले जाओ।
+246|holding back tears|कुर्सी। रख लो।
+247|soft, dry|दस यूरो।
+248|crying|चार्ट पूरा हो गया। हाँ ये है। और ना... भी ये है।
+249|calm, warm hum|हम्म-हम्म।
+250|wailing|अब भी समझ नहीं आया!
+251|flat|हैलो। मैं अब भी गड्ढे में हूँ।
+252|loud, commanding|सब मिलके! खींचो!
+253|straining|मैं भी मदद कर रहा हूँ!
+254|thoughtful, scheming|रुको। नारियल तेल।
+255|shouting, flying|हुर्रेएए!
+256|loud, warm, calling out|मिलने आना! अकेले आना! लोग मेरे पास बहुत हैं!
+257|used to it, flat|ओह। वापस आ गया।
+258|panicking|नहीं। नहीं, नहीं! धीरे! मेरा बीच!
+259|calm, flat|आउच।
+260|storytelling|माउंट एवरेस्ट अब थोड़ा और ऊँचा है।
+261|overjoyed|तू आ गया! मेरे चारों तरफ़!
+262|pretending not to care|अच्छा? गया था क्या? पता नहीं चला।
+263|calm, smiling|बॉल लाया हूँ।
+264|bursting into tears of joy|बैट! मेरा बैट कहाँ है?
+265|warm|खाना खाया?
+266|mouth full, content|हाँ, मम्मी।
+267|warm|और खा।
+268|quiet, sad|कितनी शांति है।
+269|slowly, humming|हम्म-हम्म।
+270|amazed|ये हाँ था क्या?
+271|mysterious hum|हम्म-हम्म।
+272|counting, worried|रुको। कोई कम है।
+273|uneasy|ब्रिटेन कहाँ है?
+274|content, sighing|आह। अपना घर।
+275|cheerful, posh|गुड मॉर्निंग!
+276|flat, horrified|नहीं।
+277|calm, sipping tea|ज़्यादा दिन नहीं रुकूँगा।
+278|loud, furious, deep voice|पिछली बार भी यही बोला था!
+279|playful|तो... अगला कौन शिफ्ट होगा?

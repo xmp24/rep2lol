@@ -1,0 +1,1 @@
+P=$(node -e "import('./escena.mjs').then(m=>console.log(m.PL.length))"); h=0; for a in $(seq 0 36 $((P-1)));do if [ $((h % N)) = $I ];then COLS=6 ANCHO=364 node hoja.mjs salida/t$(printf %02d $h).jpg planos:$a-$((a+35))@${F:-.85};fi;h=$((h+1));done
