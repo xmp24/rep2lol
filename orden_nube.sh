@@ -1,1 +1,1 @@
-bash job_r.sh
+bash job_2.sh

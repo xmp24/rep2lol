@@ -36,7 +36,7 @@ export async function prepara(S,LIN,LT){const sc=LT.SC.find(q=>q.id==S.id),EV=LT
   if(reb)l.modo='reb';else if(cae)l.modo='cae';else if(sil)l.modo='seis';else if(Z.fx.some(e=>e.i==l.i&&['solo'].includes(e.f)))l.modo='cima';else if(Z.fx.some(e=>e.i==l.i&&e.f=='marte'))l.modo='marte';
   else if(!Z.tierra&&L&&L.t1<l.t0-.05&&q.tc>l.t1&&L.c.rc*R0>44)l.modo='reg';else l.modo='bola'}
  // --- rotulos con duracion
- Z.num=[];for(const e of Z.fx){const l=Z.lin.find(z=>z.i==e.i),v=j=>e.a[j]!==undefined?+e.a[j]:0;const nx=Z.lin[Z.lin.indexOf(l)+1];if(['num','record'].includes(e.f)){const a=l.t0+(e.f=='num'?v(2):v(1)),b=Math.min(Math.max(l.t0+l.d+.1,a+1.7),(nx&&['bola','reb'].includes(nx.modo)?Math.max(nx.t0+.02,a+.9):1e9),sc.t1);Z.num.push({a,b,t:e.a[0].replace(/_/g,' '),s:e.f=='record'?'NEW RECORD!':(e.a[1]||'').replace(/_/g,' '),rec:e.f=='record'})}
+ Z.num=[];for(const e of Z.fx){const l=Z.lin.find(z=>z.i==e.i),v=j=>e.a[j]!==undefined?+e.a[j]:0;const nx=Z.lin[Z.lin.indexOf(l)+1];if(['num','record'].includes(e.f)){const a=l.t0+(e.f=='num'?v(2):v(1)),b=Math.min(Math.max(l.t0+l.d+.1,a+1.7),(nx&&(['bola','reb'].includes(nx.modo)||Z.fx.some(e=>e.f=='seis'&&e.i==nx.i))?Math.max(nx.s0,a+.9):1e9),sc.t1);Z.num.push({a,b,t:e.a[0].replace(/_/g,' '),s:e.f=='record'?'NEW RECORD!':(e.a[1]||'').replace(/_/g,' '),rec:e.f=='record'})}
   if(e.f=='total')Z.num.push({a:l.t0+.9,b:l.t0+l.d+.2,t:'195/195',s:'EVERYONE FITS!',rec:1})}
  for(const e of Z.fx)if(e.f=='rebota'){const a=Z.lin.find(w=>w.i==e.i),j=Z.lin.indexOf(a),nx=Z.lin[j+1],n2=Z.lin[j+2];e.fin=nx&&nx.k=='N'&&n2&&n2.k==e.a[0]?nx.s1:a.s1}
  // --- camara simulada a 60 fps
