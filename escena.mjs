@@ -81,4 +81,4 @@ export function pinta(x,T,esc){const p=PL.find(q=>T<q.t1)||PL.at(-1),t=T-p.t0,d=
   q.cara=actua(q.seq||p.cara[k],t,d,T,q.hb,mi,k.charCodeAt(0)*3+k.charCodeAt(1),p.rap?.[k]);mundo(x);if(AN[q.skin]?.bola)AN[q.skin].bola(x,q,C);else if(k=='li'&&AN.estatua?.bola)AN.estatua.bola(x,q,C);else N.bola(x,q)}
  mundo(x);capa('f1');fx('frente');capa('fs');
  // letrero
- const q=CAP.find(q=>T>=q.a-.02&&T<q.e);if(q&&!p.an.some(a=>a.n=='final')){const nar=q.l.sp=='N',gr=/shout|scream|heroic/.test(q.l.tx);let z=nar?62:gr?96:72;const k=lerp(.82,1,back(seg(T,q.a-.02,q.a+.12)));x.setTransform(esc,0,0,esc,esc*sx*.4,esc*sy*.4);x.font=`${z}px M9`;const w=x.measureText(q.s).width;if(w>1700)z*=1700/w;N.txt(x,q.s,960,gr?975:1000,z*k,{sw:.24,rot:gr?-.03:0,fill:nar?'#fff':'#fff'})}}
+ const q=CAP.find(q=>T>=q.a-.02&&T<q.e);if(q&&!p.an.some(a=>a.n=='final')){const nar=q.l.sp=='N',gr=/shout|scream|heroic|loud/.test(q.l.tx);let z=nar?62:gr?96:72;const k=lerp(.82,1,back(seg(T,q.a-.02,q.a+.12)));x.setTransform(esc,0,0,esc,esc*sx*.4,esc*sy*.4);x.font=`${z}px M9`;const w=x.measureText(q.s).width;if(w>1700)z*=1700/w;N.txt(x,q.s,960,gr?975:1000,z*k,{sw:.24,rot:gr?-.03:0,fill:nar?'#fff':'#fff'})}}
