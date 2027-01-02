@@ -12,13 +12,13 @@ export function hincha(x,q,cu){const a=AS[q.k];if(!a)return;const X0=a.x||540;co
   // halo para que se lea sobre la escena
   x.save();x.globalAlpha=.5*e;x.translate(X,Y);x.fillStyle='#fff6b0';for(let i=0;i<12;i++){const g=i/12*TAU+t*.785398*1;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(g)*225,Math.sin(g)*225);x.lineTo(Math.cos(g+.26)*225,Math.sin(g+.26)*225);x.fill()}x.restore();
   const du=t<tq+.7?1:0;pinta(X,Y,{rot,sx,sy,cara:cara(q,{w:[[1,'scared'],[2*du,'shock'],[3*cae,'happy']],gy:-.35*cae,sem:31,hab:t>tq&&t<(cu.fin||7.8)?1:0})});
-  for(const[i,dx,dy,s]ofQS){const u=t-tq-.12-i*.14;if(u>0)txt(x,'?',X+dx,Y0+dy-14*Math.abs(Math.sin(t*6.283185+i)),s*back(clamp(u/.18))*(1+.12*Math.sin(t*12.56637+i)),{fill:i%2?YEL:'#fff',sw:.24})}
+  for(const[i,dx,dy,s] of QS){const u=t-tq-.12-i*.14;if(u>0)txt(x,'?',X+dx,Y0+dy-14*Math.abs(Math.sin(t*6.283185+i)),s*back(clamp(u/.18))*(1+.12*Math.sin(t*12.56637+i)),{fill:i%2?YEL:'#fff',sw:.24})}
   const p=back(clamp((t-tq)/.25));if(t>tq)icon(x,a.o,X+178,Y0+66-10*Math.abs(Math.sin(t*6.283185)),118*p,.2*Math.sin(t*6.283185));
   return}
  // --- respuesta: sale disparado en t=0
  const fin=(t2??t1)+.75;if(t>fin)return;
  if(t<.5){const u=t/.5;if(t<.15){x.save();x.globalAlpha=.5*(1-t/.15);x.translate(X0,Y0);x.fillStyle='#fff6b0';for(let i=0;i<12;i++){const g=i/12*TAU+t*.785398;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(g)*225,Math.sin(g)*225);x.lineTo(Math.cos(g+.26)*225,Math.sin(g+.26)*225);x.fill()}x.restore()}x.save();x.globalAlpha=(1-u)*.9;x.lineWidth=46*(1-u)+4;x.strokeStyle='#fff6b0';x.beginPath();x.arc(X0,Y0,R+eo(u)*620,0,TAU);x.stroke();x.restore();pum(x,X0,Y0+40,t,1.9,['#ffd42e','#fff'],7);
-  for(const[i,dx,dy,s]ofQS){const e=eo(u);txt(x,i==1?'!':'?',X0+dx*(1+2.2*e),Y0+dy*(1+2.4*e),Math.max(1,s*(1-u)),{fill:i%2?YEL:'#fff',sw:.24})}
+  for(const[i,dx,dy,s] of QS){const e=eo(u);txt(x,i==1?'!':'?',X0+dx*(1+2.2*e),Y0+dy*(1+2.4*e),Math.max(1,s*(1-u)),{fill:i%2?YEL:'#fff',sw:.24})}
   icon(x,a.o,X0+178+300*u,Y0+66-520*u+760*u*u,118*(1-u*.5),u*7)}
  const s1=Math.max(.36,t1-V);
  if(t<s1){const n=Math.max(1,Math.round(s1/.5)),h=s1/n,i=Math.floor(t/h),u=(t-i*h)/h,Y=Y0-Math.sin(u*Math.PI)*(i?150:330),gr=seg(t,0,.12);sombra(x,X0,Y0+R*.95,R*(1-.3*Math.sin(u*Math.PI)));return pinta(X0,Y,{cen:1,rot:i?.12*Math.sin(u*TAU):eio(u)*TAU,sy:lerp(.8,1.08,gr)-(u>.9?.1*(u-.9)/.1:0),sx:lerp(1.14,.96,gr),cara:cara(q,{w:[[1,'laugh']],sem:31})})}
