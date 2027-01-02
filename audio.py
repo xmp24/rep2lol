@@ -27,15 +27,19 @@ def eventos(v,J):
         for t in(.18,.68,1.18):p('impact_punch',W[1][0]+t,-25,.5);p('boing',W[1][0]+t+.1,-33,.4)
         p('whoosh_fast',W[2][0]-.1,-27);p('pop_in',W[2][0]+.55,-22);p('scoreboard_beep',W[2][0]+.62,-30,.4)
         for i in range(8):p('pop_in',W[3]+i*.17,-32,pan=(i%3-1)*.5,ton=1.1+.05*i)
-        p('crowd_cheer',W[3],-33,1.4);p('whoosh_passby',D-.45,-27,.6);return M
+        p('crowd_cheer',W[3],-33,1.4);q=J['q'][0];p('whoosh_fast',q-.05,-30)
+        for i in range(int((D-.42-q-.1)/.2)+1):p('scoreboard_beep',q+.1+i*.2,-36,.09,ton=1+.05*i)
+        p('whoosh_passby',D-.45,-27,.6);return M
     L=J['L'];z0=L[1][0]-.1;tC=L[4][0]-.08;tF=L[5][0]-.1
     a=fx('amb_stadium');N=len(M);a=np.resize(a[:min(len(a),N+SR)],(N+SR//2,2)) if len(a)<N+SR//2 else a[:N+SR//2].copy();k=SR//2;w=np.linspace(0,1,k)[:,None];c=a[:N].copy();c[:k]=a[:k]*w+a[N:N+k]*(1-w);M+=c*db(-41)
     p('whoosh_heavy',0,-26,.9);p('trophy_shine',.02,-29,1.3)
     for i in range(16):p('pop_in',.53+i*.055,-28 if i%2 else -31,pan=-.45 if i%2 else .45,ton=.9+.025*i)
     p('whistle',1.52,-31,.45);p('whoosh_fast',z0+.05,-24);p('impact_big',z0+.42,-25,.9);p('impact_punch',L[1][0]+.72,-24,.5);p('crowd_cheer',z0+.4,-33,1.8)
     p('whoosh_fast',L[2][0]-.05,-27);p('boing',L[2][0]+.18,-31,.5);p('crowd_ooh',L[2][0]+.3,-34,1.3);p('impact_punch',L[3][0]+.1,-23,.5);p('whoosh_fast',L[3][0]-.06,-28);p('crowd_roar',L[3][0]+.25,-35,1.5)
-    p('whoosh_passby',tC,-27,.5);p('impact_punch',tC+.25,-27,.4);p('impact_punch',tC+.39,-26,.4);t=tC+.55+.31;i=0
-    while t<tF-.05:p('pop_in',t,-28,pan=.2,ton=1+.04*i);t+=.42;i+=1
+    p('whoosh_passby',tC,-27,.5);p('impact_punch',tC+.25,-27,.4);p('impact_punch',tC+.39,-26,.4);i=0
+    for w,(a,b) in enumerate(J['voto']):
+        t=a+(b-a)*.5+.105;f=J['voto'][1][0]-.08 if w==0 else tF-.05
+        while t<f:p('pop_in',t,-28,pan=.2,ton=(1 if w==0 else 1.15)+.04*i);t+=.42;i+=1
     p('whoosh_heavy',tF,-26,.7);p('scoreboard_beep',tF+.2,-30,.4)
     for i in range(4):p('scoreboard_beep',tF+.55+i*.25,-36,.09)
     p('crowd_chant_loop',tF+.4,-37,max(.5,D-tF-.5));p('whoosh_passby',D-.45,-27,.6);return M
