@@ -38,7 +38,7 @@ const FO={};const PAL={};export async function precarga(ps){const B=new Set(['in
 function fondoProv(x,n){let s=0;for(const ch of n)s=(s*31+ch.charCodeAt(0))>>>0;const r=rnd(s),H=Math.floor(r()*360),no=/night|tavern|vegas|stage|pub|cellar/.test(n),L=no?30:72;let g=x.createLinearGradient(0,0,0,780);g.addColorStop(0,`hsl(${H} 45% ${L}%)`);g.addColorStop(1,`hsl(${(H+28)%360} 55% ${L+14}%)`);x.fillStyle=g;x.fillRect(-400,-300,2720,1100);for(let i=0;i<14;i++){const w=110+r()*190,h=130+r()*330,a=-200+i*170;x.fillStyle=`hsl(${(H+r()*50)%360} 38% ${L-10-r()*9}%)`;x.fillRect(a,780-h,w,h)}g=x.createLinearGradient(0,770,0,1200);g.addColorStop(0,`hsl(${(H+40)%360} 32% ${L-16}%)`);g.addColorStop(1,`hsl(${(H+40)%360} 32% ${L-28}%)`);x.fillStyle=g;x.fillRect(-400,770,2720,800)}
 // ---- encuadre: mundo 1920x1080 -> {x,y,z} centro y zoom
 export const SUELO=850;const Yb=(b,mapa)=>(mapa?SUELO-6-(250-b.r)*.42:SUELO)-b.r*.95;
-const ALTO={in:2.06,de:1.86,pk:1.66,np:1.72,nl:1.72,ch:1.85,za:1.62,es:1.5,fr:1.45};
+const ALTO={in:2.2,de:1.86,pk:1.66,np:1.72,nl:1.72,ch:1.85,za:1.62,es:1.5,fr:1.45};
 export function encuadre(p,t){const e=p.e,mp=e.bg[0]=='m',d=p.t1-p.t0,uu=clamp(t/d),sp=p.foco||(e.p[p.l.sp]?p.l.sp:null),V=Object.keys(e.p).filter(k=>p.vis[k]);let X=960,Y=540,z=1;
  const A=p.an.map(a=>AN[a.n]).find(a=>a&&a.cam);const q=A&&A.cam({p,e,k:p.k,arg:p.an.find(a=>AN[a.n]==A).arg,pos:k=>e.p[k]&&{x:e.p[k].x,y:Yb(e.p[k],mp),r:e.p[k].r}});
  if(q){X=q.x??960;Y=q.y??540;z=q.z??1}
