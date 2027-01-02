@@ -92,7 +92,7 @@ export function pinta(x,T,V,esc){const{P,L:LN,D,S}=V;T=Math.min(T,D-1e-4);x.setT
   B.sort((a,b)=>a.hoy-b.hoy);for(const q of B)bola(x,{...q,hat:'-',t:T,cen:Math.abs(q.rot)>.2?1:0,cara:cara(q.hoy?['angry']:q.k>0&&q.k<1?['shock']:[['happy','smug','angry','laugh'][S[q.c].i%4]],T,D,T,0,[S[q.c].l?-.4:.4,0],S[q.c].i*5+2)});
   if(!fin)for(const c of V.cs){const s=S[c];L.chispas(x,s.x,s.y+30,T-(.03+s.i*.055+.5),9,110,['#fff','#ffd42e'],s.i)}
   if(T>1.5&&!fin||fin&&T<tR){txt(x,'VS',V.ri?cx:V.pa[0]+(S[P.a].l?-1:1)*104,cy+(V.ro=='final'?-170:0),56+5*Math.sin(T*12),{fill:'#ff5a46',sw:.3})}
-  if(fin&&T<tR+.15){const k=back(seg(T,tF+.15,tF+.45))*(1-seg(T,tR,tR+.15));for(const[q,p,e]of[[1,V.pa,-1],[0,V.pb,1]]){const lk=!!q==V.likeA,dx=(S[q?P.a:P.b].l?1:-1)*50;if(k>.02)(lk?pulgar:comenta)(x,p[0]+dx,p[1]+e*46,82*k,.1*Math.sin(T*9+q),lk?'#ff3d5a':'#2f9dff',T)}}
+  if(fin&&T<tR+.15){const k=back(seg(T,tF+.15,tF+.45))*(1-seg(T,tR,tR+.15));for(const[q,p,e]of[[1,V.pa,-1],[0,V.pb,1]]){const lk=!!q==V.likeA,dx=(S[q?P.a:P.b].l?1:-1)*58;if(k>.02)(lk?pulgar:comenta)(x,p[0]+dx,p[1]+e*46,82*k,.1*Math.sin(T*9+q),lk?'#ff3d5a':'#2f9dff',T)}}
   x.restore();const kt=fin?eo(seg(T,tR,D-.05)):1-eo(seg(T,z0,z0+.2));titulo(x,V,T,T,kt);
   if(fin){const t=T-tF-.05;const k=back(seg(t,0,.25))*(1-eo(seg(T,tR,tR+.18)));if(k>.01){x.save();x.translate(CX,265);x.scale(k,k);const r=Math.sin(T*40)*.06*(Math.sin(T*7)>0?1:.3);icon(x,'alarm-clock',-285,0,250,r);txt(x,'24 H',105,8,250,{fill:YEL,sw:.2});x.restore()}}}
  if(T>=z0+.28&&T<tF+.3){// ---- duelo: entra como circulo desde el cruce y se cierra en el cruce
