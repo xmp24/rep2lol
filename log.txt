@@ -1,0 +1,8 @@
+sin question-mark
+tabla11 mx2370 bo520 ec228 pe-158 cl-181 br-303 us-2444 | tabla12 es6380 mx2370 bo520 ec228 us-2444 br-6683 | mx 4334
+mapa 41%
+6000
+6600
+7200
+hecho 5470 7293
+-rw-r--r-- 1 runner runner 13423863 Jan  2 00:03 s.mp4
