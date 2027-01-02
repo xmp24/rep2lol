@@ -1,0 +1,1 @@
+mkdir -p /mnt/user-data/outputs/241_shorts_duelos && cp -r /dev/shm/shv/241_shorts_duelos/. /mnt/user-data/outputs/241_shorts_duelos/ && diff -rq /dev/shm/shv/241_shorts_duelos /mnt/user-data/outputs/241_shorts_duelos && echo COPIADO

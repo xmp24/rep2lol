@@ -49,7 +49,7 @@ for k,c in C.items():
         e=np.convolve(np.abs(V[:,0]),np.ones(4800)/4800,'same');duck=(1-.5*np.clip(e/.05,0,1))[:,None]
         for sfx,m in(('',mu*1.),('_sinmusica',0)):
             if sfx and l!=c['or_'] and 0:continue
-            y=V+X*.66*duck+m
+            y=V+X*(.36 if k=='plit' else .66)*duck+m*(.6 if k=='plit' else 1)
             for _ in range(3):
                 y=y*db(-14-mt.integrated_loudness(np.tile(y,(2,1))));p=np.abs(y)
                 if p.max()>.86:# limitador suave circular
