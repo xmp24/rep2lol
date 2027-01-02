@@ -378,11 +378,11 @@ const despierta={bolas:['in','pt'],cam:FIJA,mueve:OCU,mapa(C){return{cam:camA(HU
   const q=t/.75;if(q<1.15)manta(x,X-40-q*330,Y+92-sin(min(1,q)*PI)*330+q*q*620,250,104,sin(T*12));
   for(const[a,b,r,g]of[[X-318,Y-150,0,-.7],[X-340,Y-20,1,-.1],[X+318,Y-170,2,.7]]){const k=seg(t,.1+r*.03,.3)*(1-seg(t,.55,.8));if(k>0)en(x,a,b,x=>li2(x,13,'#ffe14a',lin([[0,-34],[0,34]]),12),{rot:g,k})}}};
 const mudado={bolas:['in','pt','es','fr','gb','it','de'],cam:FIJA,mueve:OCU,
- mapa(C){const q=eio(seg(C.t,0,.62));return{cam:{x:lerp(HU[0],-10.5,q),y:lerp(HU[1],-50.5,q),z:lerp(52,19.5,q)+C.u*.9},k:null,off:shoves(C.t-.05)}},
+ mapa(C){const q=eio(seg(C.t,0,.62));return{cam:{x:lerp(HU[0],-10.5,q),y:lerp(HU[1],-45.5,q),z:lerp(52,19.5,q)+C.u*.9},k:null,off:shoves(C.t-.05)}},
  f0(x,C){pan(x,C);const{t,T,d,cam}=C,K={...usT(1),a:.008*sin(T*3),e:DEST.e*(1+.006*sin(T*5))};losa(x,cam,K,{g:20});
   const I=pr(cam,enT(K,78.8,21)),r=6.6*cam.z;B(x,C,'in',I[0],I[1]-abs(sin(T*6))*10,r,{seq:['happy','smug'],hab:0,mira:[1,-.1],rot:sin(T*3)*.05});hatillo(x,I[0]-r*.85,I[1]+r*.1,r*1.1,T,-1);
   const g=[['pt',-7.95,39.55,2.3,0],['es',-3,40.3,2.7,.08],['fr',2.6,46.8,2.7,.14],['gb',-1.8,53,2.5,.2],['de',10.4,51,2.5,.26],['it',12.6,42.8,2.3,.32]];g.forEach(([c,lo,la,s,w])=>{const p=pr(cam,LL(lo,la)),h=seg(t,.25+w,.7+w),k=pop(t,.15+w,.25);if(k<.02)return;B(x,C,c,p[0],p[1]-sin(h*PI)*70,s*cam.z*k,c=='pt'?{seq:['squash'],sx:.7,sy:1.15,rot:sin(T*26)*.04,hab:0}:{seq:['sleepy','shock','scared'],tt:t-.2-w,dd:1.3,hab:0,mira:[-1,.1],rot:sin(T*3+lo)*.05})})},
- f1(x,C){pan(x,C);const{t,T,d,cam}=C,K=usT(1);const a=pr(cam,enT(K,65.2,36)),b=pr(cam,enT(K,65.2,8)),q=eo(seg(t,d*.5,d*.5+.35));if(q>0){const m=(a[1]+b[1])/2,h=(b[1]-a[1])/2*q,X=max(150,a[0]);li2(x,11,'#ffe14a',lin([[X,m-h],[X,m+h]]),12);for(const s of[-1,1])li2(x,11,'#ffe14a',lin([[X-32,m+s*h-s*34],[X,m+s*h],[X+32,m+s*h-s*34]]),12);en(x,X+10,m,x=>{V3(x,'#e0394a',caja(-196,-58,392,116,22),{lw:11,dx:0,dy:-10});txt(x,'3,214 km',0,0,78,{sw:.16})},{k:pop(t,d*.5+.1,.25),rot:-.06+.02*sin(T*3)})}}};
+ f1(x,C){pan(x,C);const{t,T,d,cam}=C,K=usT(1);const a=pr(cam,enT(K,65.2,36)),b=pr(cam,enT(K,65.2,8)),q=eo(seg(t,d*.5,d*.5+.35));if(q>0){const m=(a[1]+b[1])/2,h=(b[1]-a[1])/2*q,X=max(190,a[0]-75);li2(x,11,'#ffe14a',lin([[X,m-h],[X,m+h]]),12);for(const s of[-1,1])li2(x,11,'#ffe14a',lin([[X-32,m+s*h-s*34],[X,m+s*h],[X+32,m+s*h-s*34]]),12);en(x,X,m-h*.62,x=>{V3(x,'#e0394a',caja(-176,-52,352,104,20),{lw:10,dx:0,dy:-9});txt(x,'3,214 km',0,0,70,{sw:.16})},{k:pop(t,d*.5+.1,.25),rot:-.06+.02*sin(T*3)})}}};
 const ANOS=[['TODAY',0],['LAST NIGHT',.16],['10 MILLION YEARS AGO',.34],['30 MILLION YEARS AGO',.56],['50 MILLION YEARS AGO',.78]];
 const rebobina={bolas:['in','pt'],cam:FIJA,mueve:OCU,t0:C=>C.d*.5,q(C,t=C.t){return seg(t,this.t0(C),C.d)},
  K(C,t=C.t){const q=this.q(C,t),a=usT(1),b=ruT(lerp(.93,.02,eio(q)),t),m=seg(q,0,.12);return{x:lerp(a.x,b.x,m),y:lerp(a.y,b.y,m),e:lerp(a.e,b.e,m),a:b.a*m}},
@@ -393,6 +393,6 @@ const rebobina={bolas:['in','pt'],cam:FIJA,mueve:OCU,t0:C=>C.d*.5,q(C,t=C.t){ret
  fs(x,C){const{t,T}=C,q=this.q(C);if(q<=0)return;base(x);const r=rnd(floor(T*30));
   x.fillStyle='rgba(30,40,120,.16)';x.fillRect(-60,-60,2040,1200);for(let y=0;y<1080;y+=9){x.fillStyle='rgba(8,8,40,.17)';x.fillRect(-60,y,2040,3)}
   for(let i=0;i<5;i++){const y=((T*1500+i*260)%1260)-90,h=14+r()*26;x.fillStyle=`rgba(255,255,255,${.2+.2*r()})`;x.fillRect(-60,y,2040,h);for(let j=0;j<9;j++){x.fillStyle=`rgba(255,255,255,${.5*r()})`;x.fillRect(r()*1920,y+r()*h,60+r()*200,5)}}
-  const k=pop(q,0,.14);en(x,960,150,x=>{V3(x,'#17121f',caja(-560,-78,1120,156,30),{lw:9,dx:0,dy:0});for(const s of[0,1]){const a=-470+s*62-(T*3%1)*14;F(x,'#ffe14a',pts([[a,0],[a+58,-42],[a+58,42]]),6)}const A=ANOS.filter(z=>q>=z[1]).at(-1);txt(x,A[0],85,2,72,{fill:'#fff',sw:.1})},{k});
+  const k=pop(q,0,.14);en(x,960,150,x=>{V3(x,'#17121f',caja(-640,-78,1280,156,30),{lw:9,dx:0,dy:0});for(const s of[0,1]){const a=-590+s*62-(T*3%1)*14;F(x,'#ffe14a',pts([[a,0],[a+58,-42],[a+58,42]]),6)}const A=ANOS.filter(z=>q>=z[1]).at(-1);txt(x,A[0],70,2,72,{fill:'#fff',sw:.1})},{k});
   const w=seg(q,.9,1);if(w>0){x.fillStyle=`rgba(255,255,255,${w})`;x.fillRect(-60,-60,2040,1200)}}};
 export default{despierta,mudado,rebobina,viejo,cumbre,puntillas,ruta,pasa,barquito,sombra,encaja,encajado,apretado,hueco,debajo,colon,vuelta,frena,masalto};
