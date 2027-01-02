@@ -1,1 +1,1 @@
-export VID="m4"; bash trozo.sh
+mkdir -p salida; AN=240 COLS=8 node hoja.mjs salida/a.jpg mundial m1 0.5 2 3.2 4.5 5.2 6.6 7.9 8.3 8.9 9.5 10 10.6 11 11.5 12.1 12.4; AN=300 COLS=7 node hoja.mjs salida/s.jpg serie serie 0 0.3 0.6 1.0 1.6 2.3 2.9 3.4 4 4.8 5.4 5.7 5.9 5.99
