@@ -1,0 +1,10 @@
+sin giraffe-head
+sin couch
+sin banknote
+sin sombrero
+mapa 13%
+15000
+15600
+16200
+hecho 14454 16261
+-rw-r--r-- 1 runner runner 18502275 Jan  2 00:06 s.mp4
