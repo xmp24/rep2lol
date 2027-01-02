@@ -72,6 +72,7 @@ for k,c in C.items():
             for t in(0,2,4,6):pon('whoosh_heavy',t,-22,.7,1.9)
     # golpe de la vuelta: barrido que acaba justo en la union y golpe en 0
     pon('slowmo_whoosh',7.35,-25,1.4,.62);pon('impact_big',0,-17,1.1,.9)
+    t_=np.arange(SR//2)/SR;z_=fil(rg.standard_normal(SR//2),500,7000)*(t_/.5)**2.2;z_[-400:]*=np.linspace(1,0,400);z_*=db(-15)/np.abs(z_).max();X[-SR//2:]+=z_[:,None].astype(np.float32)
     a=AMB.get(g['e'])
     if a:
         y=ef(a);f=SR//2
@@ -89,6 +90,6 @@ for k,c in C.items():
             if not sfx:
                 d=np.abs(np.diff(np.concatenate([y,y[:2]]),axis=0)).max(1);r=lambda a,b:round(float(20*np.log10(np.sqrt((np.concatenate([y,y])[a:b]**2).mean())+1e-9)),1)
                 INF[f'{k}_{l}']=dict(lufs=round(lu(y),1),pico=round(20*np.log10(np.abs(y).max()),1),salto=round(float(d[n-1]),4),salto_p99=round(float(np.percentile(d,99)),4),salto_max=round(float(d.max()),4),antes=r(n-4800,n),despues=r(n,n+4800))
-json.dump(dict(pistas=INFM,mez=INF),open('au2.json','w'),ensure_ascii=False,indent=0)
+json.dump(dict(pistas=INFM,mez=INF),open('au2.json','w'),ensure_ascii=False,indent=0,default=float)
 for a,b in INFM.items():print(a,b)
 for a,b in INF.items():print(a,*b.values())
