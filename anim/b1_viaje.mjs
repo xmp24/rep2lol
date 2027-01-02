@@ -386,7 +386,7 @@ const mudado={bolas:['in','pt','es','fr','gb','it','de'],cam:FIJA,mueve:OCU,
 const ANOS=[['TODAY',0],['LAST NIGHT',.16],['10 MILLION YEARS AGO',.34],['30 MILLION YEARS AGO',.56],['50 MILLION YEARS AGO',.78]];
 const rebobina={bolas:['in','pt'],cam:FIJA,mueve:OCU,t0:C=>C.d*.5,q(C,t=C.t){return seg(t,this.t0(C),C.d)},
  K(C,t=C.t){const q=this.q(C,t),a=usT(1),b=ruT(lerp(.93,.02,eio(q)),t),m=seg(q,0,.12);return{x:lerp(a.x,b.x,m),y:lerp(a.y,b.y,m),e:lerp(a.e,b.e,m),a:b.a*m}},
- mapa(C){const K=this.K(C),q=this.q(C),m=eio(seg(q,0,.3));return{cam:{x:lerp(-15.5,K.x*.85+6,m),y:lerp(-44,K.y*.85-2,m),z:lerp(27+C.t*2,13.5,m)},k:null,oculta:[]}},
+ mapa(C){const K=this.K(C),q=this.q(C),m=seg(q,0,.12);return{cam:{x:lerp(-15.5,K.x*.85+6,m),y:lerp(-44,K.y*.85-2,m),z:lerp(27+C.t*2,13.5,m)},k:null,oculta:[]}},
  f0(x,C){pan(x,C);const{t,T,cam}=C,q=this.q(C),K=this.K(C);if(q>0){camino(x,cam,0,lerp(.93,.02,eio(q)),T);estela(x,cam,z=>this.K(C,z),t,{n:22,dt:.016})}losa(x,cam,K,{g:20});const c=pr(cam,enT(K,78.8,20.5)),r=6.3*cam.z;
   if(q<=0){const h=pr(cam,HU);apretada(x,C,h[0],h[1],2.9*cam.z,9,{seq:['flat'],hab:0})}B(x,C,'in',c[0],c[1]-(q>0?0:abs(sin(T*6))*12),r,{seq:q>0?['shock']:['think','smug'],hab:0,rot:q>0?-.25+sin(T*40)*.06:sin(T*3)*.07,mira:q>0?[-1,0]:[sin(T*5)*.8,-.6]});
   if(q<=0)for(let i=0;i<3;i++){const k=pop(t,.12+i*.14,.25);if(k>.01)txt(x,'?',c[0]+[-1.35,0,1.35][i]*r,c[1]-r*[1.25,1.6,1.25][i]-sin(T*6+i)*12,150*k,{fill:'#ffe14a',sw:.22,rot:[-.2,0,.2][i]})}},

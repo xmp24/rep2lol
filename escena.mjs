@@ -38,6 +38,7 @@ const FO={};const PAL={};export async function precarga(ps){const B=new Set(['in
 function fondoProv(x,n){let s=0;for(const ch of n)s=(s*31+ch.charCodeAt(0))>>>0;const r=rnd(s),H=Math.floor(r()*360),no=/night|tavern|vegas|stage|pub|cellar/.test(n),L=no?30:72;let g=x.createLinearGradient(0,0,0,780);g.addColorStop(0,`hsl(${H} 45% ${L}%)`);g.addColorStop(1,`hsl(${(H+28)%360} 55% ${L+14}%)`);x.fillStyle=g;x.fillRect(-400,-300,2720,1100);for(let i=0;i<14;i++){const w=110+r()*190,h=130+r()*330,a=-200+i*170;x.fillStyle=`hsl(${(H+r()*50)%360} 38% ${L-10-r()*9}%)`;x.fillRect(a,780-h,w,h)}g=x.createLinearGradient(0,770,0,1200);g.addColorStop(0,`hsl(${(H+40)%360} 32% ${L-16}%)`);g.addColorStop(1,`hsl(${(H+40)%360} 32% ${L-28}%)`);x.fillStyle=g;x.fillRect(-400,770,2720,800)}
 // ---- encuadre: mundo 1920x1080 -> {x,y,z} centro y zoom
 export const SUELO=850;const Yb=(b,mapa)=>(mapa?SUELO-6-(250-b.r)*.42:SUELO)-b.r*.95;
+const ALTO={in:2.06,de:1.86,pk:1.66,np:1.72,nl:1.72,ch:1.85,za:1.62,es:1.5,fr:1.45};
 export function encuadre(p,t){const e=p.e,mp=e.bg[0]=='m',d=p.t1-p.t0,uu=clamp(t/d),sp=p.foco||(e.p[p.l.sp]?p.l.sp:null),V=Object.keys(e.p).filter(k=>p.vis[k]);let X=960,Y=540,z=1;
  const A=p.an.map(a=>AN[a.n]).find(a=>a&&a.cam);const q=A&&A.cam({p,e,k:p.k,arg:p.an.find(a=>AN[a.n]==A).arg,pos:k=>e.p[k]&&{x:e.p[k].x,y:Yb(e.p[k],mp),r:e.p[k].r}});
  if(q){X=q.x??960;Y=q.y??540;z=q.z??1}
@@ -47,6 +48,8 @@ export function encuadre(p,t){const e=p.e,mp=e.bg[0]=='m',d=p.t1-p.t0,uu=clamp(t
   // con mucha gente, la camara se va hacia quien habla
   if(V.length>3&&sp&&p.vis[sp]){const b=e.p[sp],q=eio(seg(t,.05,.6)),Z=clamp(215/b.r,1.12,1.34);z=lerp(z,Z,q);X=lerp(X,b.x+(960-b.x)*.5,q);Y=lerp(Y,Yb(b,mp)+b.r*.95-360/Z,q)}}
  const en=1-eo(seg(t,0,.22));z*=1+.028*en+(p.z?.2*eio(uu):.035*uu);
+ // v2: ningun gorro cortado por arriba: si no cabe entero, se abre un poco el plano (anclado al suelo)
+ if(!q&&V.length){const su=sp&&p.vis[sp]?sp:V[0],ba=Yb(e.p[su],mp)+e.p[su].r*.95;let H=0;for(const k of V){const b=e.p[k];if(Math.abs(b.x-X)*z<960+b.r*z*.35&&!p.ent[k])H=Math.max(H,ba-Yb(b,mp)+b.r*(ALTO[k]||1.62))}const zm=Math.max(1,884/H);if(H&&z>zm){z=zm;Y=ba-372/z}}
  const m=960/z,n=540/z;if(!mp||z>1.001){X=clamp(X,m-(mp?400:0),1920-m+(mp?400:0));Y=clamp(Y,n-(mp?300:0),1080-n+(mp?120:0))}return{x:X,y:Y,z}}
 // ---- forma de moverse de cada pais: [balanceo, vel, bote al hablar, rebote]
 const PERS={in:[.045,1.9,.095,.024],pk:[.035,1.5,.075,.018],bd:[.03,1.7,.07,.016],np:[.012,.7,.035,.008],lk:[.04,1.9,.08,.02],za:[.03,1.3,.06,.014],ch:[.006,.7,.028,.005],ad:[.05,2.4,.09,.028],eg:[.008,.5,.025,.004],us:[.03,1.5,.085,.02],pt:[.022,1.1,.06,.012],es:[.04,1.9,.08,.02],fr:[.03,.8,.03,.008],gb:[.01,.9,.032,.006],de:[.006,.7,.026,.004],it:[.055,2.3,.095,.022],ie:[.05,2,.09,.025],ma:[.02,1,.045,.01],ca:[.03,1.3,.07,.018],mx:[.045,1.7,.085,.02],gr:[.015,.6,.03,.006],nl:[.03,1.6,.07,.014],au:[.045,1.8,.09,.022],li:[.01,.7,.02,.004],ak:[.02,.9,.04,.008],lu:[.05,2.6,.1,.03]};

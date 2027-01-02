@@ -169,7 +169,7 @@ de|[looking at a fax machine] ...We have a fax.|c; *fax; de:think>sad
 =puntual bg:german_station de:560:215:sad in:1330:230:happy
 de|[ashamed] My train is two hours late.|2; *anden:tarde; de:sad; in:happy
 in|[impressed, sincere] Only TWO? What a railway.|c; in:love!hop; *anden:tarde
-de|[tearing up] Nobody has ever said that to me.|c; *anden:tarde; de:sad>cry>love; z
+de|[tearing up] Nobody has ever said that to me.|c; *anden:tarde; de:sad>cry>love
 =tren bg:german_station in:560:225:happy de:1330:205:think
 in|[calm, curious] How many people fit in this train?|2; *vagon:vacio; in:think; de:think
 de|[reading] Two hundred and eighty.|c; *vagon:vacio; de:smug
@@ -179,7 +179,7 @@ de|[tiny voice] Two thousand... and it is ON TIME.|c; *vagon:sale; de:shock>love
 nl|[proud, Dutch accent] Me. Two kids. A fridge. One bicycle.|w; *bici:nl; nl:smug; in:shock
 in|[respectful, dry] Not bad.|c; *bici:nl; in:smug
 in|[proud, calm] Me. My wife. Three kids. Grandmother. And a door.|w; *bici:in; in:happy; nl:shock
-nl|[bowing] ...Teach me.|c; *bici:in; nl:shock>love; z
+nl|[bowing] ...Teach me.|c; *bici:in; nl:shock>love
 =suiza1 bg:alps_meadow ch:560:210:happy in:1330:230:love
 ch|[calm, pleased] Ahh. My mountains. So quiet.|w; *vaca; ch:happy; in:think>love
 in|[low voice, amazed] I KNOW this place.|c; *vaca; in:shock!hop
