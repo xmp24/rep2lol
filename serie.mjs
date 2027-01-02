@@ -2,7 +2,7 @@
 import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';import * as L from './lib.mjs';import {pintaCara,mezcla} from './cara.mjs';
 const{createCanvas,loadImage}=L.N;const{clamp,lerp,seg,eo,eio,back,rnd,INK,txt,YEL,rr,icon,cara,pais,Path2D}=L;const D_=path.dirname(fileURLToPath(import.meta.url))+'/';const PI2=6.28319;
 export const NOM={mx:'MÉXICO',ar:'ARGENTINA',co:'COLOMBIA',pe:'PERÚ',cl:'CHILE',ve:'VENEZUELA',ec:'ECUADOR',br:'BRASIL',gt:'GUATEMALA',bo:'BOLIVIA',do:'R. DOMINICANA',hn:'HONDURAS',py:'PARAGUAY',uy:'URUGUAY',sv:'EL SALVADOR',cr:'COSTA RICA',ni:'NICARAGUA',pa:'PANAMÁ',cu:'CUBA'};
-const LIM=[24,388,1056,1415],Z0=11.6,C0=[-76.5,15],O0=[540,975];
+const LIM=[24,388,1056,1415],Z0=11.6,Z1=10.4,C0=[-76.5,15],O0=[540,975];
 function anillos(Path,c){return c}
 export async function carga(id='serie'){const J=JSON.parse(fs.readFileSync(D_+'lineas/serie.json')),S=JSON.parse(fs.readFileSync(D_+'subs.json')),dia=J.dia,D=J.dur;const M=JSON.parse(fs.readFileSync(D_+'mapa.json'));
  const cs=Object.keys(NOM),P={};const maxS=Math.max(...cs.map(c=>S[c]||0));const orden=cs.filter(c=>S[c]>0).sort((a,b)=>S[b]-S[a]);
@@ -16,7 +16,7 @@ export async function carga(id='serie'){const J=JSON.parse(fs.readFileSync(D_+'l
   for(let y=0;y<N*2;y+=2)for(let x=0;x<N*2;x+=2)if(im[(y*N*2+x)*4+3]>90)F.push([x,y,dist(x,y)]);F.sort((a,b)=>b[2]-a[2]);for(const z of F){if(ci.length>=12)break;if(ci.every(o=>Math.hypot(o[0]-z[0],o[1]-z[1])>Math.max(o[2],z[2])*.8))ci.push(z)}
   const cir=ci.map(([x,y,r])=>[(x-N)/k,(y-N)/k,(r+.5)/k]);const m0=cir[0];
   const fl=await loadImage(Buffer.from(fs.readFileSync((fs.existsSync(D_+'banderas')?D_+'banderas/':D_+'node_modules/flag-icons/flags/1x1/')+c+'.svg','utf8').replace('<svg ','<svg width="700" height="700" ')));
-  P[c]={c,p:new Path2D(d),area:area*gordo,w,h,cir,cara:m0,geo:[O0[0]+(cx-C0[0])*Z0,O0[1]+(cy-C0[1])*Z0],s0:Z0/Math.sqrt(gordo),n:S[c]??null,fl}}
+  P[c]={c,p:new Path2D(d),area:area*gordo,w,h,cir,cara:m0,g0:[O0[0]+(cx-C0[0])*Z0,O0[1]+(cy-C0[1])*Z0],geo:[530+(cx-C0[0])*Z1,911+(cy-C0[1])*Z1],s0:Z1/Math.sqrt(gordo),n:S[c]??null,fl}}
  // escala final: area en px = K * subs; el lider no pasa de 1130 px de alto ni 760 de ancho
  const li=P[orden[0]];const K=Math.min((1000/li.h)**2,(700/li.w)**2)*li.area/maxS;for(const c of cs){const q=P[c];const min=88/Math.max(q.w,q.h);q.s1=Math.max(min,Math.sqrt(K*(q.n||0)/q.area));q.rk=orden.indexOf(c)}
  const V={D,J,dia,P,cs,orden,K,S};
@@ -25,7 +25,7 @@ export async function carga(id='serie'){const J=JSON.parse(fs.readFileSync(D_+'l
    if(r2){const u=seg(t,W[1][0],W[1][0]+.35)*(1-seg(t,W[2][0]+.1,W[2][0]+.6));s*=1+.42*eo(u)+.06*u*Math.sin(t*22)}if(q.rk==0){s*=1-.10*Math.sin(Math.PI*seg(t,W[1][0]+.1,W[2][0]+.3))+.025*Math.sin(t*7)*seg(t,.9,1.2)}
    const cr=seg(t,W[3],W[3]+.25);if(cr>0)s*=1+.30*Math.abs(Math.sin((t-W[3])*5.2+(q.rk==0?0:q.cir.length)))*(q.rk==0?.25:1)*(1-seg(t,Q0-.1,Q0+.15));return lerp(s,q.s0,eio(seg(t,D-.38,D-.02)))};V.esc=esc;
  // destino: geografia estirada hacia fuera del lider
- const dest={};for(const c of cs){const g=P[c].geo,l=P[orden[0]],si=Math.sign(g[0]-l.geo[0])||1;dest[c]=c==l.c?[...g]:[g[0]+si*l.w*l.s1*.34,g[1]]}
+ const dest={};for(const c of cs){const g=P[c].g0,l=P[orden[0]],si=Math.sign(g[0]-l.g0[0])||1;dest[c]=c==l.c?[...g]:[g[0]+si*l.w*l.s1*.34,g[1]]}
  {const l=dest[orden[0]];const q=P[orden[0]];l[1]=clamp(l[1],LIM[1]+q.h*q.s1/2,LIM[3]-q.h*q.s1/2);l[0]=clamp(l[0],LIM[0]+q.w*q.s1/2,LIM[2]-q.w*q.s1/2)}
  const cer=t=>eio(seg(t,D-.42,D-.02)),paso=(t,g)=>{const E=Object.fromEntries(cs.map(c=>[c,esc(c,t)])),q=cer(t),suelta=1-q;for(const c of cs){const s=st[c],d=dest[c],k=(P[c].rk==0?.10:.018)*seg(t,.03,.3);s.x+=(d[0]-s.x)*k;s.y+=(d[1]-s.y)*k}
    const act=seg(t,.06,.5)*suelta;if(act>0)for(let it=0;it<26;it++){for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++){const A=P[cs[i]],B=P[cs[j]],a=st[cs[i]],b=st[cs[j]],ea=E[cs[i]],eb=E[cs[j]];if(Math.abs(a.x-b.x)>(A.w*ea+B.w*eb)/2+20||Math.abs(a.y-b.y)>(A.h*ea+B.h*eb)/2+20)continue;let px=0,py=0,pm=0;for(const u of A.cir)for(const v of B.cir){const dx=(b.x+v[0]*eb)-(a.x+u[0]*ea),dy=(b.y+v[1]*eb)-(a.y+u[1]*ea),d=Math.hypot(dx,dy)||1,o=u[2]*ea+v[2]*eb+15-d;if(o>pm){pm=o;px=dx/d*o;py=dy/d*o}}for(const[N_,O_,sg]of[[A,B,1],[B,A,-1]]){const en=sg>0?ea:eb,eo2=sg>0?eb:ea;if(Math.max(N_.w,N_.h)*en>210)continue;const nx=(sg>0?a:b).x,ny=(sg>0?a:b).y+N_.h*en/2+14,ob=sg>0?b:a;for(const v of O_.cir){const dx=(ob.x+v[0]*eo2)-nx,dy=(ob.y+v[1]*eo2)-ny,d=Math.hypot(dx,dy)||1,o=30+v[2]*eo2-d;if(o>pm){pm=o;px=dx/d*o*sg;py=dy/d*o*sg}}}if(pm>0){const ma=A.area*ea*ea*(A.rk==0?6:1)+300,mb=B.area*eb*eb*(B.rk==0?6:1)+300,wa=mb/(ma+mb),z=.55*act;a.x-=px*wa*z;a.y-=py*wa*z;b.x+=px*(1-wa)*z;b.y+=py*(1-wa)*z}}
@@ -60,6 +60,6 @@ export function pinta(x,T,V,e0){const{D,P,cs,W,J}=V;T=clamp(T,0,D-1e-4);const f=
  // marcador del lider, abajo, hasta que llega el boton
  {const kl=back(seg(T,.2,.42))*(1-eo(seg(T,W[2][0]-.1,W[2][0]+.05)));if(kl>.01){const s=NOM[li]+' '+num(Math.round(P[li].n*cnt));x.save();x.translate(490,1500);x.scale(kl,kl);x.rotate(-.015+.01*Math.sin(T*9));rr(x,-400,-72+14,800,160,80,'rgba(10,6,30,.45)',null);rr(x,-400,-80,800,160,80,'#ffc928',INK,14);icon(x,'crown',-310,-4,150,.1*Math.sin(T*6));txt(x,s,62,4,L.ajusta(x,s,600,112),{sw:.2});x.restore()}}
  // pregunta del bucle: aparece con la ultima frase, sigue en el fotograma 0 y se convierte en la respuesta
- {const kq=T>1?back(seg(T,Q0-.08,Q0+.16)):1-eo(seg(T,.1,.22));if(kq>.01){const s='¿QUIÉN VA GANANDO?';x.save();x.translate(490,1500);const la=1+.03*Math.sin(w(16));x.scale(kq*la,kq*la);x.rotate(.014*Math.sin(w(12)));rr(x,-420,-80+14,840,160,80,'rgba(10,6,30,.45)',null);rr(x,-420,-80,840,160,80,'#ffc928',INK,14);txt(x,s,0,4,L.ajusta(x,s,750,104),{sw:.2});x.restore()}}
+ {const kq=T>1?back(seg(T,Q0-.08,Q0+.16)):1-eo(seg(T,.1,.22));if(kq>.01){const s='¿QUIÉN VA GANANDO?';x.save();x.translate(490,1522);const la=1+.03*Math.sin(w(16));x.scale(kq*la,kq*la);x.rotate(.014*Math.sin(w(12)));rr(x,-420,-64+14,840,128,64,'rgba(10,6,30,.45)',null);rr(x,-420,-64,840,128,64,'#ffc928',INK,13);txt(x,s,0,4,L.ajusta(x,s,770,104),{sw:.2});x.restore()}}
  // boton
  const k=back(seg(T,W[2][0]-.05,W[2][0]+.22))*(1-eo(seg(T,Q0-.22,Q0-.05)));if(k>.01){const pu=T-W[2][0]-.55,ap=pu>0&&pu<.16?Math.sin(pu/.16*Math.PI):0,ya=pu>.1;x.save();x.translate(490,1500);x.scale(k*(1-.08*ap),k*(1-.08*ap));x.rotate(Math.sin(T*14)*.012);rr(x,-372,-84+14,744,168,84,'rgba(10,6,30,.45)',null);rr(x,-372,-84,744,168,84,ya?'#34b95a':'#ff3348',INK,14);const s=ya?'¡+1 PARA TU PAÍS!':'SUSCRÍBETE';txt(x,s,0,4,L.ajusta(x,s,640,104),{sw:.18});x.restore();L.chispas(x,490,1500,pu-.1,22,430);if(pu<1.2)icon(x,'backhand-index-pointing-up',720,1600+lerp(160,0,eo(seg(pu,-.35,0)))-ap*16,210*k,-.25)}}

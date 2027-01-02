@@ -1,1 +1,1 @@
-mkdir -p salida; AN=270 COLS=7 node hoja.mjs salida/a.jpg mundial m1 8 8.3 8.7 9 9.4 9.8 10.2 10.6 11 11.3 11.6 12 12.6 12.9; AN=270 COLS=8 node hoja.mjs salida/s.jpg serie serie 0 0.15 0.3 0.5 0.7 0.9 1.5 5.0 5.9 6.1 6.3 6.6 6.9 7.2 7.5 7.65 7.8 7.9 7.99
+mkdir -p salida; L=(m1 m2 m3 m4 a1 a2 a3 a4 serie); v=${L[$I]}; m=mundial; [ $v = serie ] && m=serie; AN=200 COLS=10 node hoja.mjs salida/$v.jpg $m $v 0-14:0.25
