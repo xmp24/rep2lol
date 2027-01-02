@@ -50,6 +50,7 @@ export function encuadre(p,t){const e=p.e,mp=e.bg[0]=='m',d=p.t1-p.t0,uu=clamp(t
  const en=1-eo(seg(t,0,.22));z*=1+.028*en+(p.z?.2*eio(uu):.035*uu);
  // v2: ningun gorro cortado por arriba: si no cabe entero, se abre un poco el plano (anclado al suelo)
  if(!q&&V.length){const su=sp&&p.vis[sp]?sp:V[0],ba=Yb(e.p[su],mp)+e.p[su].r*.95;let H=0;for(const k of V){const b=e.p[k];if(Math.abs(b.x-X)*z<960+b.r*z*.35&&!p.ent[k])H=Math.max(H,ba-Yb(b,mp)+b.r*(ALTO[k]||1.62))}const zm=Math.max(1,884/H);if(H&&z>zm){z=zm;Y=ba-372/z}}
+ if(p.an.some(a=>a.n=='bate'&&a.arg=='todos')){z=1;X=960;Y=540}
  const m=960/z,n=540/z;if(!mp||z>1.001){X=clamp(X,m-(mp?400:0),1920-m+(mp?400:0));Y=clamp(Y,n-(mp?300:0),1080-n+(mp?120:0))}return{x:X,y:Y,z}}
 // ---- forma de moverse de cada pais: [balanceo, vel, bote al hablar, rebote]
 const PERS={in:[.045,1.9,.095,.024],pk:[.035,1.5,.075,.018],bd:[.03,1.7,.07,.016],np:[.012,.7,.035,.008],lk:[.04,1.9,.08,.02],za:[.03,1.3,.06,.014],ch:[.006,.7,.028,.005],ad:[.05,2.4,.09,.028],eg:[.008,.5,.025,.004],us:[.03,1.5,.085,.02],pt:[.022,1.1,.06,.012],es:[.04,1.9,.08,.02],fr:[.03,.8,.03,.008],gb:[.01,.9,.032,.006],de:[.006,.7,.026,.004],it:[.055,2.3,.095,.022],ie:[.05,2,.09,.025],ma:[.02,1,.045,.01],ca:[.03,1.3,.07,.018],mx:[.045,1.7,.085,.02],gr:[.015,.6,.03,.006],nl:[.03,1.6,.07,.014],au:[.045,1.8,.09,.022],li:[.01,.7,.02,.004],ak:[.02,.9,.04,.008],lu:[.05,2.6,.1,.03]};

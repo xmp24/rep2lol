@@ -1,1 +1,1 @@
-F=.85 bash hojas6.sh
+bash trozoF.sh
