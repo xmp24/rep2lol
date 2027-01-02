@@ -1,6 +1,6 @@
 # amplia fondos 1280 -> 2560 con Real-ESRGAN anime en GitHub.  hd.py TAG carpeta_entrada carpeta_salida
 import subprocess as S,tempfile,os,sys,time,shutil
-tag,I,O=sys.argv[1:4];F=sorted(f for f in os.listdir(I) if f.endswith('.jpg'));n=min(19,len(F));R='https://github.com/xmp24/rep1lol'
+tag,I,O=sys.argv[1:4];F=sorted(f for f in os.listdir(I) if f.endswith('.jpg'));n=min(19,len(F));R='https://github.com/xmp24/rep2lol'
 A=f'''import sys,os,torch,numpy as np
 from PIL import Image
 from spandrel import ModelLoader

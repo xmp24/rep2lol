@@ -1,1 +1,1 @@
-echo hola > salida/x.txt
+echo hola2 > salida/x.txt
